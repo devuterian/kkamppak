@@ -10,10 +10,10 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Build kkamppak.app (unsigned)
         run: |
@@ -26,7 +26,7 @@ jobs:
           (cd "$(dirname "$APP")" && zip -r "$GITHUB_WORKSPACE/kkamppak.app.zip" kkamppak.app)
 
       - name: Upload kkamppak.app.zip
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: kkamppak-app-release-unsigned
           path: kkamppak.app.zip
